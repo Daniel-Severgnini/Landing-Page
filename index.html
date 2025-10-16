@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimetsu no Yaiba - Demon Slayer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dist/css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__container container">
+            <div class="header__logo">
+                <img src="./dist/images/logo/Kimetsu_no_Yaiba_logo_(red).svg" alt="Kimetsu no Yaiba" class="header__logo-img">
+            </div>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a href="#sinopse" class="header__nav-link">Sinopse</a></li>
+                    <li class="header__nav-item"><a href="#trailer" class="header__nav-link">Trailer</a></li>
+                    <li class="header__nav-item"><a href="#assistir" class="header__nav-link">Onde Assistir</a></li>
+                    <li class="header__nav-item"><a href="#faq" class="header__nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero__container container">
+            <div class="hero__content">
+                <h1 class="hero__title">Kimetsu no Yaiba</h1>
+                <h2 class="hero__subtitle">Demon Slayer</h2>
+                <p class="hero__description">A emocionante jornada de Tanjiro Kamado para se tornar um Caçador de Demônios e salvar sua irmã.</p>
+                <div class="hero__buttons">
+                    <a href="#trailer" class="hero__button hero__button--primary">Ver Trailer</a>
+                    <a href="#assistir" class="hero__button hero__button--secondary">Onde Assistir</a>
+                </div>
+            </div>
+            <div class="hero__image">
+                <img src="./dist/images/tanjiro_kamado_and_nezuko_kamado.png" alt="Tanjiro e Nezuko" class="hero__image-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sinopse Section -->
+    <section id="sinopse" class="sinopse">
+        <div class="sinopse__container container">
+            <h2 class="sinopse__title">Sinopse</h2>
+            <div class="sinopse__content">
+                <div class="sinopse__text">
+                    <p class="sinopse__paragraph">Em <strong>Kimetsu no Yaiba</strong>, Tanjiro Kamado é um jovem bondoso que vive com sua família nas montanhas. Após um trágico incidente onde sua família é massacrada por demônios, sua irmã mais nova, Nezuko, é transformada em um demônio.</p>
+                    <p class="sinopse__paragraph">Determinado a curar sua irmã e vingar sua família, Tanjiro se junta aos <strong>Caçadores de Demônios</strong>, um grupo dedicado a eliminar a ameaça demoníaca. Ao longo de sua jornada, ele enfrenta desafios mortais, faz aliados poderosos e descobre segredos sobre sua própria linhagem.</p>
+                    <p class="sinopse__paragraph">A série é conhecida por sua <strong>animação espetacular</strong>, personagens cativantes e combates emocionantes, tornando-se um dos animes mais populares da atualidade.</p>
+                </div>
+                <div class="sinopse__image">
+                    <img src="./dist/images/jornada.jpg" alt="Cena de Kimetsu no Yaiba" class="sinopse__image-img">
+                    <p class="sinopse__image-caption">Tanjiro e Nezuko em sua jornada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trailer Section -->
+    <section id="trailer" class="trailer">
+        <div class="trailer__container container">
+            <h2 class="trailer__title">Trailer</h2>
+            
+            <div class="trailer__content">
+                <!-- Player de Vídeo Principal -->
+                <div class="trailer__video-container">
+                    <div class="trailer__video-placeholder" id="mainTrailer">
+                        <i class="fas fa-play-circle trailer__play-icon"></i>
+                        <p class="trailer__video-text">Clique para assistir ao trailer</p>
+                    </div>
+                </div>
+
+                <!-- Lista de Trailers -->
+                <div class="trailer__selector">
+                    <h3 class="trailer__selector-title">Selecione um Trailer</h3>
+                    <div class="trailer__selector-list">
+                        <div class="trailer__selector-item active" data-trailer="S1" data-video="https://www.youtube.com/embed/FavoCppy36A?si=F9OjrtBlD24gMLhn">
+                            <span class="trailer__selector-number">01</span>
+                            <span class="trailer__selector-text">Temporada 1</span>
+                        </div>
+                        <div class="trailer__selector-item" data-trailer="Mugen" data-video="https://www.youtube.com/embed/e4yH53G6kM8?si=xYkDCuV--J929zW0">
+                            <span class="trailer__selector-number">02</span>
+                            <span class="trailer__selector-text">Mugen Train</span>
+                        </div>
+                        <div class="trailer__selector-item" data-trailer="S2" data-video="https://www.youtube.com/embed/tJxCxCWksOY?si=Jq8q1NkOKywPWal5">
+                            <span class="trailer__selector-number">03</span>
+                            <span class="trailer__selector-text">Entertainment District</span>
+                        </div>
+                        <div class="trailer__selector-item" data-trailer="S3" data-video="https://www.youtube.com/embed/YhrA6hjQbTw?si=Q2G78AYtWjB_slU5">
+                            <span class="trailer__selector-number">04</span>
+                            <span class="trailer__selector-text">Temporada 3</span>
+                        </div>
+                        <div class="trailer__selector-item" data-trailer="Hashira" data-video="https://www.youtube.com/embed/k9ex2xuoQZs?si=ZIRohCiKFQGyE_6a">
+                            <span class="trailer__selector-number">05</span>
+                            <span class="trailer__selector-text">Hashira Training</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informações sobre Arcos -->
+            <div class="trailer__arcs">
+                <h3 class="trailer__arcs-title">Arcos da História</h3>
+                <div class="trailer__arcs-grid">
+                    <div class="trailer__arcs-item">
+                        <div class="trailer__arcs-icon">⚔️</div>
+                        <div class="trailer__arcs-text">Arco de Seleção Final</div>
+                    </div>
+                    <div class="trailer__arcs-item">
+                        <div class="trailer__arcs-icon">🎭</div>
+                        <div class="trailer__arcs-text">Arco da Casa do Entretenimento</div>
+                    </div>
+                    <div class="trailer__arcs-item">
+                        <div class="trailer__arcs-icon">⚒️</div>
+                        <div class="trailer__arcs-text">Arco da Vila dos Ferreiros</div>
+                    </div>
+                    <div class="trailer__arcs-item">
+                        <div class="trailer__arcs-icon">🚂</div>
+                        <div class="trailer__arcs-text">Arco do Trem Infinito</div>
+                    </div>
+                    <div class="trailer__arcs-item">
+                        <div class="trailer__arcs-icon">🏮</div>
+                        <div class="trailer__arcs-text">Arco do Distrito da Luz Vermelha</div>
+                    </div>
+                    <div class="trailer__arcs-item">
+                        <div class="trailer__arcs-icon">💪</div>
+                        <div class="trailer__arcs-text">Arco do Treinamento dos Hashiras</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Onde Assistir Section -->
+    <section id="assistir" class="assistir">
+        <div class="assistir__container container">
+            <h2 class="assistir__title">Onde Assistir</h2>
+            <p class="assistir__description">Assista a Kimetsu no Yaiba nas seguintes plataformas:</p>
+            <div class="assistir__platforms">
+                <a href="https://www.crunchyroll.com/demon-slayer-kimetsu-no-yaiba" target="_blank" class="assistir__platform">
+                    <div class="assistir__platform-logo">
+                        <img src="./dist/images/logo/Crunchyroll_Logo.svg.png" alt="Crunchyroll" class="assistir__platform-img">
+                    </div>
+                    <h3 class="assistir__platform-name">Crunchyroll</h3>
+                    <p class="assistir__platform-description">Legendado e dublado com assinatura</p>
+                    <div class="assistir__platform-price">Premium</div>
+                    <ul class="assistir__platform-features">
+                        <li class="assistir__platform-features-item">Episódios simultâneos</li>
+                        <li class="assistir__platform-features-item">Qualidade HD</li>
+                        <li class="assistir__platform-features-item">Sem anúncios</li>
+                    </ul>
+                </a>
+                <a href="https://www.netflix.com/title/81091393" target="_blank" class="assistir__platform">
+                    <div class="assistir__platform-logo">
+                        <img src="./dist/images/logo/Netflix_2015_logo.svg.png" alt="Netflix" class="assistir__platform-img">
+                    </div>
+                    <h3 class="assistir__platform-name">Netflix</h3>
+                    <p class="assistir__platform-description">Temporadas disponíveis</p>
+                    <div class="assistir__platform-price">Assinatura</div>
+                    <ul class="assistir__platform-features">
+                        <li class="assistir__platform-features-item">Dublado e legendado</li>
+                        <li class="assistir__platform-features-item">Download offline</li>
+                        <li class="assistir__platform-features-item">Vários perfis</li>
+                    </ul>
+                </a>
+                <a href="https://www.primevideo.com/dp/amzn1.dv.gti.2c76e8c4-0a34-4fce-9c1a-123456789" target="_blank" class="assistir__platform">
+                    <div class="assistir__platform-logo">
+                        <img src="./dist/images/logo/Amazon_Prime_Video_logo.svg.png" alt="Amazon Prime" class="assistir__platform-img">
+                    </div>
+                    <h3 class="assistir__platform-name">Amazon Prime</h3>
+                    <p class="assistir__platform-description">Comprar ou alugar</p>
+                    <div class="assistir__platform-price">Compra/Aluguel</div>
+                    <ul class="assistir__platform-features">
+                        <li class="assistir__platform-features-item">Compra permanente</li>
+                        <li class="assistir__platform-features-item">Qualidade 4K</li>
+                        <li class="assistir__platform-features-item">Sem assinatura</li>
+                    </ul>
+                </a>
+                <a href="https://www.funimation.com/shows/demon-slayer-kimetsu-no-yaiba" target="_blank" class="assistir__platform">
+                    <div class="assistir__platform-logo">
+                        <img src="./dist/images/logo/Funimation_2016.svg.png" alt="Funimation" class="assistir__platform-img">
+                    </div>
+                    <h3 class="assistir__platform-name">Funimation</h3>
+                    <p class="assistir__platform-description">Conteúdo dublado</p>
+                    <div class="assistir__platform-price">Premium</div>
+                    <ul class="assistir__platform-features">
+                        <li class="assistir__platform-features-item">Dublagem em inglês</li>
+                        <li class="assistir__platform-features-item">Simulcasts</li>
+                        <li class="assistir__platform-features-item">App dedicado</li>
+                    </ul>
+                </a>
+            </div>
+            <div class="assistir__note">
+                <p class="assistir__note-text">* Disponibilidade pode variar de acordo com a região. Verifique sua plataforma local para confirmar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="faq__container container">
+            <h2 class="faq__title">Perguntas Frequentes</h2>
+            <div class="faq__list">
+                <div class="faq__item">
+                    <div class="faq__question">
+                        <h3 class="faq__question-text">Quantas temporadas tem Kimetsu no Yaiba?</h3>
+                        <span class="faq__icon">+</span>
+                    </div>
+                    <div class="faq__answer">
+                        <p class="faq__answer-text">Atualmente, <strong>Kimetsu no Yaiba possui 4 temporadas principais</strong>:</p>
+                        <ul class="faq__answer-list">
+                            <li><strong>Temporada 1</strong> (2019) - 26 episódios</li>
+                            <li><strong>Filme: Mugen Train</strong> (2020) - Também adaptado em 7 episódios</li>
+                            <li><strong>Temporada 2</strong> (2021) - Arco do Distrito de Entretenimento (18 episódios)</li>
+                            <li><strong>Temporada 3</strong> (2023) - Arco da Vila dos Ferreiros (11 episódios)</li>
+                            <li><strong>Temporada 4</strong> (2024) - Arco do Treinamento dos Hashiras</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <div class="faq__question">
+                        <h3 class="faq__question-text">Qual a ordem correta para assistir?</h3>
+                        <span class="faq__icon">+</span>
+                    </div>
+                    <div class="faq__answer">
+                        <p class="faq__answer-text">A <strong>ordem cronológica correta</strong> para assistir Kimetsu no Yaiba é:</p>
+                        <ol class="faq__answer-list">
+                            <li><strong>Temporada 1</strong> (26 episódios)</li>
+                            <li><strong>Filme: Mugen Train</strong> ou Arco do Trem Infinito (7 episódios)</li>
+                            <li><strong>Temporada 2</strong> - Arco do Distrito de Entretenimento (11 episódios)</li>
+                            <li><strong>Temporada 3</strong> - Arco da Vila dos Ferreiros (11 episódios)</li>
+                            <li><strong>Temporada 4</strong> - Arco do Treinamento dos Hashiras</li>
+                        </ol>
+                        <p class="faq__answer-note"><strong>Nota:</strong> O filme Mugen Train foi posteriormente dividido em episódios com cenas adicionais.</p>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <div class="faq__question">
+                        <h3 class="faq__question-text">O mangá já foi finalizado? Quantos capítulos tem?</h3>
+                        <span class="faq__icon">+</span>
+                    </div>
+                    <div class="faq__answer">
+                        <p class="faq__answer-text">Sim, o mangá de <strong>Kimetsu no Yaiba foi finalizado em maio de 2020</strong> na revista Weekly Shōnen Jump. A série completa possui:</p>
+                        <ul class="faq__answer-list">
+                            <li><strong>205 capítulos</strong> no total</li>
+                            <li><strong>23 volumes</strong> tankōbon</li>
+                            <li>Serialização de <strong>fevereiro de 2016 a maio de 2020</strong></li>
+                        </ul>
+                        <p class="faq__answer-note">O mangá já está completamente finalizado em português pela editora Panini.</p>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <div class="faq__question">
+                        <h3 class="faq__question-text">Quantos episódios tem a série no total?</h3>
+                        <span class="faq__icon">+</span>
+                    </div>
+                    <div class="faq__answer">
+                        <p class="faq__answer-text">Até o momento, <strong>Kimetsu no Yaiba possui 62 episódios</strong> considerando todas as temporadas:</p>
+                        <ul class="faq__answer-list">
+                            <li>Temporada 1: <strong>26 episódios</strong></li>
+                            <li>Mugen Train (série): <strong>7 episódios</strong></li>
+                            <li>Temporada 2: <strong>18 episódios</strong> (11 do arco + 7 recaps)</li>
+                            <li>Temporada 3: <strong>11 episódios</strong></li>
+                        </ul>
+                        <p class="faq__answer-note">A Temporada 4 (Treinamento dos Hashiras) está em produção.</p>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <div class="faq__question">
+                        <h3 class="faq__question-text">Quais são os Hashiras (Pilares) e suas respirações?</h3>
+                        <span class="faq__icon">+</span>
+                    </div>
+                    <div class="faq__answer">
+                        <p class="faq__answer-text">Os <strong>9 Hashiras</strong> e seus estilos de respiração são:</p>
+                        <ul class="faq__answer-list">
+                            <li><strong>Giyu Tomioka</strong> - Respiração da Água</li>
+                            <li><strong>Shinobu Kocho</strong> - Respiração do Inseto</li>
+                            <li><strong>Kyojuro Rengoku</strong> - Respiração das Chamas</li>
+                            <li><strong>Tengen Uzui</strong> - Respiração do Som</li>
+                            <li><strong>Mitsuri Kanroji</strong> - Respiração do Amor</li>
+                            <li><strong>Muichiro Tokito</strong> - Respiração da Névoa</li>
+                            <li><strong>Obanai Iguro</strong> - Respiração da Serpente</li>
+                            <li><strong>Sanemi Shinazugawa</strong> - Respiração do Vento</li>
+                            <li><strong>Gyomei Himejima</strong> - Respiração da Pedra</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq__item">
+                    <div class="faq__question">
+                        <h3 class="faq__question-text">A Nezuko consegue se tornar humana novamente?</h3>
+                        <span class="faq__icon">+</span>
+                    </div>
+                    <div class="faq__answer">
+                        <p class="faq__answer-text"><strong>SIM!</strong> Sem spoilers, a jornada de Tanjiro para curar Nezuko é o cerne da história. Através de muita determinação, aliados poderosos e descobertas importantes sobre a origem dos demônios, <strong>Nezuko consegue recuperar sua humanidade</strong> no final da série.</p>
+                        <p class="faq__answer-note">O processo é complexo e envolve grandes sacrifícios, mas tem um final satisfatório para os irmãos Kamado.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq__cta">
+                <p class="faq__cta-text">Ainda tem dúvidas sobre Kimetsu no Yaiba?</p>
+                <a href="https://kimetsu-no-yaiba.fandom.com/wiki/Kimetsu_no_Yaiba_Wiki" target="_blank" class="faq__cta-button">Ver Wiki Completa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+        <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__content">
+                <div class="footer__logo">
+                    <img src="./dist/images/logo/Kimetsu_no_Yaiba_logo_(red).svg" alt="Kimetsu no Yaiba" class="footer__logo-img">
+                </div>
+                <p class="footer__text">Landing Page não oficial. Kimetsu no Yaiba é uma obra de Koyoharu Gotouge publicada pela Shueisha.</p>
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="footer__social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="footer__social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.youtube.com/c/aniplex" target="_blank" class="footer__social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="footer__links">
+                    <a href="#sinopse" class="footer__links-link">Sinopse</a>
+                    <a href="#trailer" class="footer__links-link">Trailers</a>
+                    <a href="#assistir" class="footer__links-link">Onde Assistir</a>
+                    <a href="#faq" class="footer__links-link">FAQ</a>
+                    <a href="https://www.shonenjump.com/j/rensai/kimetsu.html" target="_blank" class="footer__links-link">Site Oficial</a>
+                </div>
+                <p class="footer__copyright">
+                    &copy; 2024 Kimetsu no Yaiba Fan Page. 
+                    <a href="https://www.shueisha.co.jp/" target="_blank">Shueisha</a>, 
+                    <a href="https://www.aniplex.co.jp/" target="_blank">Aniplex</a>, 
+                    <a href="https://www.ufotable.com/" target="_blank">ufotable</a>.
+                </p>
+            </div>
+        </div>
+        <a href="#" class="footer__back-to-top" id="backToTop">
+            <i class="fas fa-chevron-up"></i>
+        </a>
+    </footer>
+
+    <script src="dist/js/main.js"></script>
+</body>
+</html>

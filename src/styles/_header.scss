@@ -1,0 +1,84 @@
+.header {
+    background-color: rgba($dark-bg, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    padding: $spacing-sm 0;
+    border-bottom: 1px solid rgba($primary-color, 0.3);
+    transition: $transition;
+    
+    &--scrolled {
+        padding: $spacing-xs 0;
+        box-shadow: $shadow-md;
+    }
+    
+    &__container {
+        @include flex-between;
+    }
+    
+    &__logo {
+        &-img {
+            height: 40px;
+            transition: $transition;
+            
+            &:hover {
+                transform: scale(1.05);
+            }
+        }
+    }
+    
+    &__nav {
+        @include mobile {
+            display: none;
+        }
+        
+        &-list {
+            display: flex;
+            list-style: none;
+            gap: $spacing-lg;
+        }
+        
+        &-link {
+            color: $text-color;
+            text-decoration: none;
+            font-weight: 600;
+            transition: $transition;
+            position: relative;
+            padding: $spacing-xs $spacing-sm;
+            
+            &:hover {
+                color: $accent-color;
+                
+                &::after {
+                    width: 100%;
+                }
+            }
+            
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, $primary-color, $accent-color);
+                transition: $transition;
+            }
+        }
+    }
+    
+    // Menu mobile
+    &__mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: $text-color;
+        font-size: 1.5rem;
+        cursor: pointer;
+        
+        @include mobile {
+            display: block;
+        }
+    }
+}

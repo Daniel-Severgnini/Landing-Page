@@ -1,0 +1,163 @@
+.footer {
+    background: linear-gradient(135deg, $secondary-color 0%, darken($secondary-color, 5%) 100%);
+    padding: $spacing-xl 0 $spacing-xxl 0; // Mais padding na parte inferior
+    position: relative;
+    overflow: hidden;
+    
+    // Padrão de ondas no rodapé
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, $accent-color, $primary-color, $accent-color, transparent);
+    }
+    
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            radial-gradient(circle at 20% 80%, rgba($accent-color, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba($primary-color, 0.05) 0%, transparent 50%);
+        pointer-events: none;
+    }
+    
+    &__container {
+        position: relative;
+        z-index: 1;
+    }
+    
+    &__content {
+        text-align: center;
+    }
+    
+    &__logo {
+        margin-bottom: $spacing-lg;
+        
+        &-img {
+            height: 50px;
+            opacity: 0.9;
+            transition: $transition;
+            
+            &:hover {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+    }
+    
+    &__text {
+        margin-bottom: $spacing-lg;
+        opacity: 0.7;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+        font-size: 1rem;
+    }
+    
+    &__social {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-md;
+        margin-bottom: $spacing-lg;
+        
+        &-link {
+            color: $text-color;
+            font-size: 1.5rem;
+            transition: $transition;
+            width: 50px;
+            height: 50px;
+            @include flex-center;
+            border-radius: 50%;
+            background: rgba($text-color, 0.1);
+            
+            &:hover {
+                color: $accent-color;
+                transform: translateY(-3px) scale(1.1);
+                background: rgba($accent-color, 0.1);
+                box-shadow: 0 5px 15px rgba($accent-color, 0.3);
+            }
+        }
+    }
+    
+    &__links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: $spacing-lg;
+        margin-bottom: $spacing-lg;
+        
+        &-link {
+            color: $text-color;
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: $transition;
+            
+            &:hover {
+                opacity: 1;
+                color: $accent-color;
+            }
+        }
+    }
+    
+    &__copyright {
+        font-size: 0.8rem;
+        opacity: 0.5;
+        border-top: 1px solid rgba($text-color, 0.1);
+        padding-top: $spacing-md;
+        
+        a {
+            color: $accent-color;
+            text-decoration: none;
+            
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+    
+    // Voltar ao topo - CORRIGIDO
+    &__back-to-top {
+        position: fixed;
+        right: $spacing-lg;
+        bottom: $spacing-lg;
+        background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+        color: $text-color;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        @include flex-center;
+        text-decoration: none;
+        transition: $transition;
+        box-shadow: $shadow-md;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        
+        &.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: $shadow-lg;
+            background: linear-gradient(135deg, lighten($primary-color, 5%), $primary-color);
+        }
+        
+        @include mobile {
+            right: $spacing-md;
+            bottom: $spacing-md;
+            width: 45px;
+            height: 45px;
+        }
+    }
+}

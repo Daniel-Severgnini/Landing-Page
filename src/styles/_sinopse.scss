@@ -1,0 +1,103 @@
+.sinopse {
+    background-color: $light-bg;
+    @include section-padding;
+    position: relative;
+    
+    // Padrão de fundo temático
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            radial-gradient(circle at 10% 20%, rgba($primary-color, 0.03) 0%, transparent 20%),
+            radial-gradient(circle at 90% 80%, rgba($accent-color, 0.03) 0%, transparent 20%);
+        pointer-events: none;
+    }
+    
+    &__container {
+        position: relative;
+        z-index: 1;
+    }
+    
+    &__title {
+        @include section-title;
+    }
+    
+    &__content {
+        @include grid-columns(2fr 1fr);
+        align-items: start;
+        
+        @include mobile {
+            grid-template-columns: 1fr;
+            gap: $spacing-xl;
+        }
+    }
+    
+    &__text {
+        font-size: 1.1rem;
+        
+        @include mobile {
+            font-size: 1rem;
+        }
+    }
+    
+    &__paragraph {
+        margin-bottom: $spacing-lg;
+        text-align: justify;
+        
+        &:last-child {
+            margin-bottom: 0;
+        }
+        
+        // Destaque para palavras-chave
+        strong {
+            color: $accent-color;
+            font-weight: 600;
+        }
+    }
+    
+    &__image {
+        @include demon-slayer-card;
+        text-align: center;
+        
+        &-img {
+            width: 100%;
+            border-radius: $border-radius;
+            transition: $transition;
+            
+            &:hover {
+                transform: scale(1.05);
+            }
+        }
+        
+        &-caption {
+            margin-top: $spacing-sm;
+            font-style: italic;
+            color: rgba($text-color, 0.7);
+            font-size: 0.9rem;
+        }
+    }
+    
+    // Elementos decorativos
+    &__decorative {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        opacity: 0.1;
+        
+        &--left {
+            top: 10%;
+            left: 5%;
+            background: radial-gradient(circle, $breathing-water 0%, transparent 70%);
+        }
+        
+        &--right {
+            bottom: 10%;
+            right: 5%;
+            background: radial-gradient(circle, $primary-color 0%, transparent 70%);
+        }
+    }
+}

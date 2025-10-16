@@ -1,0 +1,312 @@
+.trailer {
+    background: linear-gradient(rgba($dark-bg, 0.95), rgba($dark-bg, 0.95));
+    @include section-padding;
+    position: relative;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            linear-gradient(45deg, transparent 48%, rgba($accent-color, 0.03) 50%, transparent 52%),
+            linear-gradient(-45deg, transparent 48%, rgba($primary-color, 0.03) 50%, transparent 52%);
+        background-size: 50px 50px;
+        pointer-events: none;
+    }
+    
+    &__container {
+        position: relative;
+        z-index: 1;
+    }
+    
+    &__title {
+        @include section-title;
+        margin-bottom: $spacing-xl;
+    }
+    
+    // Conteúdo Principal - Player + Lista
+    &__content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: $spacing-xl;
+        margin-bottom: $spacing-xxl;
+        
+        @include mobile {
+            grid-template-columns: 1fr;
+            gap: $spacing-lg;
+        }
+    }
+    
+    // Player de Vídeo
+    &__video-container {
+        background: linear-gradient(135deg, $secondary-color, darken($secondary-color, 5%));
+        border-radius: $border-radius-lg;
+        padding: $spacing-md;
+        box-shadow: $shadow-lg;
+        border: 2px solid rgba($primary-color, 0.2);
+    }
+    
+    &__video-placeholder {
+        background: linear-gradient(135deg, darken($secondary-color, 2%), darken($secondary-color, 7%));
+        border-radius: $border-radius;
+        height: 400px;
+        @include flex-center;
+        flex-direction: column;
+        cursor: pointer;
+        transition: $transition;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid rgba($primary-color, 0.3);
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba($accent-color, 0.1), transparent);
+            transition: $transition-slow;
+        }
+        
+        &:hover {
+            transform: scale(1.01);
+            border-color: rgba($accent-color, 0.5);
+            
+            &::before {
+                left: 100%;
+            }
+            
+            .trailer__play-icon {
+                color: $accent-color;
+                transform: scale(1.1);
+            }
+            
+            .trailer__video-text {
+                color: $accent-color;
+            }
+        }
+        
+        &.video-loaded {
+            background: $dark-bg;
+            border: 2px solid rgba($accent-color, 0.3);
+            
+            .trailer__play-icon,
+            .trailer__video-text {
+                display: none;
+            }
+        }
+    }
+    
+    &__play-icon {
+        font-size: 4rem;
+        color: $primary-color;
+        margin-bottom: $spacing-md;
+        transition: $transition;
+        text-shadow: 0 0 20px rgba($primary-color, 0.5);
+        z-index: 2;
+        
+        @include mobile {
+            font-size: 3rem;
+        }
+    }
+    
+    &__video-text {
+        font-size: 1.2rem;
+        font-weight: 600;
+        transition: $transition;
+        z-index: 2;
+        text-align: center;
+        padding: 0 $spacing-md;
+    }
+    
+    // Seletor de Trailers
+    &__selector {
+        background: linear-gradient(135deg, $light-bg, darken($light-bg, 2%));
+        border-radius: $border-radius-lg;
+        padding: $spacing-lg;
+        box-shadow: $shadow-md;
+        border: 2px solid rgba($primary-color, 0.2);
+        height: fit-content;
+        
+        &-title {
+            font-size: 1.4rem;
+            margin-bottom: $spacing-lg;
+            color: $accent-color;
+            text-align: center;
+            position: relative;
+            
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -$spacing-sm;
+                left: 30%;
+                width: 40%;
+                height: 2px;
+                background: linear-gradient(90deg, transparent, $primary-color, transparent);
+            }
+        }
+        
+        &-list {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-sm;
+        }
+        
+        &-item {
+            background: linear-gradient(135deg, rgba($secondary-color, 0.8), rgba($secondary-color, 0.9));
+            border-radius: $border-radius;
+            padding: $spacing-md;
+            cursor: pointer;
+            transition: $transition;
+            display: flex;
+            align-items: center;
+            gap: $spacing-md;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba($accent-color, 0.1), transparent);
+                transition: $transition-slow;
+            }
+            
+            &:hover {
+                transform: translateX(5px);
+                border-color: rgba($primary-color, 0.3);
+                
+                &::before {
+                    left: 100%;
+                }
+                
+                .trailer__selector-number {
+                    background: linear-gradient(135deg, $primary-color, darken($primary-color, 10%));
+                    transform: scale(1.1);
+                }
+                
+                .trailer__selector-text {
+                    color: $accent-color;
+                }
+            }
+            
+            &.active {
+                border-color: $accent-color;
+                background: linear-gradient(135deg, rgba($accent-color, 0.15), rgba($primary-color, 0.1));
+                box-shadow: 0 5px 15px rgba($accent-color, 0.2);
+                
+                .trailer__selector-number {
+                    background: linear-gradient(135deg, $accent-color, darken($accent-color, 10%));
+                    transform: scale(1.1);
+                }
+                
+                .trailer__selector-text {
+                    color: $accent-color;
+                    font-weight: 600;
+                }
+            }
+        }
+        
+        &-number {
+            background: linear-gradient(135deg, $secondary-color, darken($secondary-color, 10%));
+            color: $text-color;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            @include flex-center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: $transition;
+            flex-shrink: 0;
+            border: 2px solid rgba($primary-color, 0.3);
+        }
+        
+        &-text {
+            font-weight: 500;
+            transition: $transition;
+            flex: 1;
+            font-size: 1rem;
+        }
+    }
+    
+    // Arcos da História
+    &__arcs {
+        &-title {
+            @include section-title;
+            font-size: 2rem;
+            margin-bottom: $spacing-xl;
+        }
+        
+        &-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: $spacing-lg;
+            
+            @include mobile {
+                grid-template-columns: repeat(2, 1fr);
+                gap: $spacing-md;
+            }
+            
+            @include tablet {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        &-item {
+            @include demon-slayer-card;
+            text-align: center;
+            padding: $spacing-lg;
+            transition: $transition;
+            cursor: default;
+            
+            &:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba($accent-color, 0.2);
+                
+                .trailer__arcs-icon {
+                    transform: scale(1.2);
+                }
+            }
+        }
+        
+        &-icon {
+            font-size: 2.5rem;
+            margin-bottom: $spacing-md;
+            transition: $transition;
+            display: block;
+        }
+        
+        &-text {
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+    }
+    
+    // Responsividade
+    @include mobile {
+        &__video-placeholder {
+            height: 250px;
+        }
+        
+        &__selector {
+            &-item {
+                padding: $spacing-sm;
+            }
+        }
+        
+        &__arcs {
+            &-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}

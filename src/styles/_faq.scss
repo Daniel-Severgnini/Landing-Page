@@ -1,0 +1,183 @@
+.faq {
+    @include section-padding;
+    background: linear-gradient(135deg, $dark-bg 0%, $secondary-color 100%);
+    position: relative;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            linear-gradient(90deg, transparent 49%, rgba($accent-color, 0.03) 50%, transparent 51%),
+            linear-gradient(transparent 49%, rgba($accent-color, 0.03) 50%, transparent 51%);
+        background-size: 30px 30px;
+        pointer-events: none;
+    }
+    
+    &__container {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    &__title {
+        @include section-title;
+    }
+    
+    &__list {
+        @include slide-in-up; // Removido temporariamente para debug
+    }
+    
+    &__item {
+        @include demon-slayer-card;
+        margin-bottom: $spacing-md;
+        transition: $transition;
+        cursor: pointer;
+        
+        &:last-child {
+            margin-bottom: 0;
+        }
+        
+        &.active {
+            border-color: rgba($accent-color, 0.3);
+            box-shadow: 0 5px 20px rgba($accent-color, 0.2);
+            
+            .faq__icon {
+                transform: rotate(45deg);
+                color: $accent-color;
+            }
+            
+            .faq__question {
+                background: linear-gradient(135deg, rgba($primary-color, 0.1), rgba($accent-color, 0.05));
+            }
+            
+            .faq__answer {
+                max-height: 1000px; // Valor alto suficiente para conter o conteúdo
+                opacity: 1;
+            }
+        }
+    }
+    
+    &__question {
+        padding: $spacing-lg;
+        cursor: pointer;
+        @include flex-between;
+        transition: $transition;
+        position: relative;
+        overflow: hidden;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba($accent-color, 0.1), transparent);
+            transition: $transition-slow;
+        }
+        
+        &:hover {
+            &::before {
+                left: 100%;
+            }
+            
+            .faq__question-text {
+                color: $accent-color;
+            }
+        }
+        
+        &-text {
+            font-size: 1.2rem;
+            margin: 0;
+            transition: $transition;
+            font-weight: 600;
+            flex: 1;
+            
+            @include mobile {
+                font-size: 1.1rem;
+            }
+        }
+    }
+    
+    &__icon {
+        font-size: 1.5rem;
+        font-weight: bold;
+        transition: $transition;
+        color: $primary-color;
+        min-width: 20px;
+        text-align: center;
+        margin-left: $spacing-md;
+    }
+    
+    &__answer {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: all 0.5s ease;
+        
+        &-text {
+            padding: 0 $spacing-lg $spacing-lg;
+            margin: 0;
+            line-height: 1.7;
+            
+            strong {
+                color: $accent-color;
+                font-weight: 600;
+            }
+        }
+        
+        &-list {
+            margin: $spacing-md 0;
+            padding-left: $spacing-lg;
+            
+            li {
+                margin-bottom: $spacing-xs;
+                line-height: 1.5;
+                
+                strong {
+                    color: $accent-color;
+                }
+            }
+        }
+        
+        &-note {
+            margin-top: $spacing-md;
+            padding: $spacing-md;
+            background: rgba($primary-color, 0.1);
+            border-radius: $border-radius;
+            border-left: 3px solid $accent-color;
+            font-style: italic;
+            
+            strong {
+                color: $accent-color;
+            }
+        }
+    }
+    
+    // CTA no final do FAQ
+    &__cta {
+        text-align: center;
+        margin-top: $spacing-xxl;
+        padding: $spacing-xl;
+        background: linear-gradient(135deg, rgba($primary-color, 0.1), rgba($accent-color, 0.05));
+        border-radius: $border-radius-lg;
+        border: 1px solid rgba($accent-color, 0.2);
+        
+        &-text {
+            font-size: 1.3rem;
+            margin-bottom: $spacing-lg;
+            color: $accent-color;
+        }
+        
+        &-button {
+            @include button-primary;
+            font-size: 1.1rem;
+            padding: $spacing-md $spacing-xl;
+        }
+    }
+}
